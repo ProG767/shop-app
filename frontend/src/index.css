@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --brand-dark:     #1a1a1a;
+  --brand-gold:     #b08a5e;
+  --brand-linen:    #f5ede3;
+  --brand-blush:    #e8d5c0;
+  --brand-steel:    #8a8a8a;
+  --brand-charcoal: #2d2d2d;
+  --brand-white:    #ffffff;
+  --brand-danger:   #c0392b;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'DM Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--brand-dark);
+  background: var(--brand-white);
+}
