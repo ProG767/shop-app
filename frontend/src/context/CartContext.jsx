@@ -7,6 +7,7 @@ export function CartProvider({ children }) {
     const saved = localStorage.getItem('cart')
     return saved ? JSON.parse(saved) : []
   })
+  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart))
@@ -24,6 +25,7 @@ export function CartProvider({ children }) {
       }
       return [...prev, { ...product, quantity }]
     })
+    setIsOpen(true)
   }
 
   const removeFromCart = (id) => {
@@ -38,12 +40,17 @@ export function CartProvider({ children }) {
   }
 
   const clearCart = () => setCart([])
+  const openCart  = () => setIsOpen(true)
+  const closeCart = () => setIsOpen(false)
 
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const count = cart.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, total, count }}>
+    <CartContext.Provider value={{
+      cart, addToCart, removeFromCart, updateQuantity, clearCart,
+      total, count, isOpen, openCart, closeCart
+    }}>
       {children}
     </CartContext.Provider>
   )

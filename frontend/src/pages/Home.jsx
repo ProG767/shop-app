@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { getProducts } from '../api/api'
+import { useCart } from '../context/CartContext'
 
 export default function Home() {
   const [products, setProducts] = useState([])
   const [loading, setLoading]   = useState(true)
   const [error, setError]       = useState(null)
+  const { addToCart } = useCart()
 
   useEffect(() => {
     getProducts()
@@ -45,7 +47,7 @@ export default function Home() {
           {products.map(product => (
             <div
               key={product.id}
-              className="bg-white rounded-xl overflow-hidden cursor-pointer"
+              className="bg-white rounded-xl overflow-hidden"
               style={{ border: '0.5px solid #e0d5c8' }}
             >
               <div
@@ -67,6 +69,7 @@ export default function Home() {
                 <div className="flex items-center justify-between">
                   <span className="text-lg font-medium">${product.price}</span>
                   <button
+                    onClick={() => addToCart(product)}
                     className="px-4 py-2 text-sm text-white rounded-lg"
                     style={{ background: 'var(--brand-dark)' }}
                   >
