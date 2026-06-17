@@ -1,10 +1,16 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 
 export default function Navbar() {
   const { count, openCart } = useCart()
   const { user, signout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleSignout = () => {
+    signout()
+    navigate('/')
+  }
 
   return (
     <nav
@@ -27,7 +33,7 @@ export default function Navbar() {
                 {user.email}
               </span>
               <button
-                onClick={signout}
+                onClick={handleSignout}
                 className="text-sm"
                 style={{ color: 'var(--brand-steel)' }}
               >

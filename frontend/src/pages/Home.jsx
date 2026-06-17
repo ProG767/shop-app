@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { getProducts } from '../api/api'
 import { useCart } from '../context/CartContext'
 
@@ -50,32 +51,34 @@ export default function Home() {
               className="bg-white rounded-xl overflow-hidden"
               style={{ border: '0.5px solid #e0d5c8' }}
             >
-              <div
-                className="w-full flex items-center justify-center text-5xl"
-                style={{ height: '200px', background: 'var(--brand-blush)' }}
-              >
-                💎
-              </div>
-              <div className="p-4">
-                <h2
-                  className="text-xl mb-1"
-                  style={{ fontFamily: 'var(--font-display)', fontWeight: 400 }}
+              <Link to={`/product/${product.id}`}>
+                <div
+                  className="w-full flex items-center justify-center text-5xl"
+                  style={{ height: '200px', background: 'var(--brand-blush)' }}
                 >
-                  {product.name}
-                </h2>
-                <p className="text-sm mb-3" style={{ color: 'var(--brand-steel)' }}>
-                  {product.description}
-                </p>
-                <div className="flex items-center justify-between">
-                  <span className="text-lg font-medium">${product.price}</span>
-                  <button
-                    onClick={() => addToCart(product)}
-                    className="px-4 py-2 text-sm text-white rounded-lg"
-                    style={{ background: 'var(--brand-dark)' }}
-                  >
-                    Add to Cart
-                  </button>
+                  💎
                 </div>
+                <div className="p-4 pb-0">
+                  <h2
+                    className="text-xl mb-1"
+                    style={{ fontFamily: 'var(--font-display)', fontWeight: 400 }}
+                  >
+                    {product.name}
+                  </h2>
+                  <p className="text-sm mb-3" style={{ color: 'var(--brand-steel)' }}>
+                    {product.description}
+                  </p>
+                </div>
+              </Link>
+              <div className="p-4 pt-0 flex items-center justify-between">
+                <span className="text-lg font-medium">${product.price}</span>
+                <button
+                  onClick={() => addToCart(product)}
+                  className="px-4 py-2 text-sm text-white rounded-lg"
+                  style={{ background: 'var(--brand-dark)' }}
+                >
+                  Add to Cart
+                </button>
               </div>
             </div>
           ))}
