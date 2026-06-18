@@ -16,10 +16,19 @@ router.post('/create-payment-intent', async (req, res) => {
       0
     )
 
+    const cartSummary = cart.map(item => ({
+      id: item.id,
+      qty: item.quantity,
+      price: item.price,
+    }))
+
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
       currency: 'usd',
       automatic_payment_methods: { enabled: true },
+      metadata: {
+        cart: JSON.stringify(cartSummary),
+      },
     })
 
     res.json({ clientSecret: paymentIntent.client_secret })

@@ -19,13 +19,31 @@ router.post('/', express.raw({ type: 'application/json' }), async (req, res) => 
     const paymentIntent = event.data.object
 
     try {
-      await pool.query(
+      const orderResult = await pool.query(
         `INSERT INTO orders (stripe_payment_id, status, total)
          VALUES ($1, 'paid', $2)
-         ON CONFLICT (stripe_payment_id) DO NOTHING`,
+         ON CONFLICT (stripe_payment_id) DO NOTHING
+         RETURNING id`,
         [paymentIntent.id, paymentIntent.amount / 100]
       )
-      console.log('Order saved:', paymentIntent.id)
+
+      // Si ON CONFLICT a bloqué l'insertion (doublon), orderResult.rows sera vide
+      if (orderResult.rows.length > 0) {
+        const orderId = orderResult.rows[0].id
+        const cart = JSON.parse(paymentIntent.metadata.cart || '[]')
+
+        for (const item of cart) {
+          await pool.query(
+            `INSERT INTO order_items (order_id, product_id, quantity, price)
+             VALUES ($1, $2, $3, $4)`,
+            [orderId, item.id, item.qty, item.price]
+          )
+        }
+
+        console.log('Order + items saved:', paymentIntent.id)
+      } else {
+        console.log('Duplicate webhook event ignored:', paymentIntent.id)
+      }
     } catch (err) {
       console.error('Failed to save order:', err)
     }
