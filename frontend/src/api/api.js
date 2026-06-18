@@ -61,3 +61,11 @@ export const createPaymentIntent = async (cart) => {
   if (!res.ok) throw new Error('Failed to create payment intent')
   return res.json()
 }
+
+export const getMyOrders = async () => {
+  const res = await fetch(`${BASE_URL}/orders/my-orders`, {
+    headers: getHeaders(),
+  })
+  if (!res.ok) throw new Error('Failed to fetch orders')
+  return res.json()
+}

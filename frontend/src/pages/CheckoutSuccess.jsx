@@ -1,6 +1,15 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { useCart } from '../context/CartContext'
 
 export default function CheckoutSuccess() {
+  const { clearCart, closeCart } = useCart()
+
+  useEffect(() => {
+    clearCart()
+    closeCart()
+  }, [])
+
   return (
     <main
       className="min-h-screen flex flex-col items-center justify-center gap-6 px-4"

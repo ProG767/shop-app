@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthContext'
 
 export default function Navbar() {
   const { count, openCart } = useCart()
-  const { user, signout } = useAuth()
-  const navigate = useNavigate()
+  const { user, signout }   = useAuth()
+  const navigate            = useNavigate()
 
   const handleSignout = () => {
     signout()
@@ -29,9 +29,13 @@ export default function Navbar() {
         <div className="flex items-center gap-6">
           {user ? (
             <>
-              <span className="text-sm" style={{ color: 'var(--brand-steel)' }}>
+              <Link
+                to="/account"
+                className="text-sm"
+                style={{ color: 'var(--brand-steel)' }}
+              >
                 {user.email}
-              </span>
+              </Link>
               <button
                 onClick={handleSignout}
                 className="text-sm"

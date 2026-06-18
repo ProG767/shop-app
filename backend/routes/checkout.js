@@ -1,9 +1,10 @@
-const express = require('express')
-const router  = express.Router()
-const Stripe  = require('stripe')
-const stripe  = Stripe(process.env.STRIPE_SECRET_KEY)
+const express      = require('express')
+const router       = express.Router()
+const Stripe       = require('stripe')
+const stripe       = Stripe(process.env.STRIPE_SECRET_KEY)
+const authOptional = require('../middleware/authOptional')
 
-router.post('/create-payment-intent', async (req, res) => {
+router.post('/create-payment-intent', authOptional, async (req, res) => {
   try {
     const { cart } = req.body
 
@@ -27,7 +28,8 @@ router.post('/create-payment-intent', async (req, res) => {
       currency: 'usd',
       automatic_payment_methods: { enabled: true },
       metadata: {
-        cart: JSON.stringify(cartSummary),
+        cart:    JSON.stringify(cartSummary),
+        user_id: req.user ? String(req.user.id) : '',
       },
     })
 

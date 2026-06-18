@@ -9,6 +9,7 @@ const Register        = lazy(() => import('./pages/Register'))
 const Product         = lazy(() => import('./pages/Product'))
 const Checkout        = lazy(() => import('./pages/Checkout'))
 const CheckoutSuccess = lazy(() => import('./pages/CheckoutSuccess'))
+const Account         = lazy(() => import('./pages/Account'))
 
 const withSuspense = (Component) => (
   <Suspense fallback={<PageLoader />}>
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: 'product/:id', element: withSuspense(Product) },
       { path: 'checkout', element: withSuspense(Checkout) },
       { path: 'checkout/success', element: withSuspense(CheckoutSuccess) },
+      { path: 'account', element: withSuspense(Account) },
     ]
   }
 ])
