@@ -1,21 +1,39 @@
+import { lazy, Suspense } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import App from './App'
-import Home from './pages/Home'
-import Cart from './pages/Cart'
-import Login from './pages/Login'
-import Register from './pages/Register'
-import Product from './pages/Product'
+
+const Home     = lazy(() => import('./pages/Home'))
+const Cart     = lazy(() => import('./pages/Cart'))
+const Login    = lazy(() => import('./pages/Login'))
+const Register = lazy(() => import('./pages/Register'))
+const Product  = lazy(() => import('./pages/Product'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+
+const withSuspense = (Component) => (
+  <Suspense fallback={<PageLoader />}>
+    <Component />
+  </Suspense>
+)
+
+function PageLoader() {
+  return (
+    <main className="min-h-screen flex items-center justify-center">
+      <p style={{ color: 'var(--brand-steel)' }}>Loading...</p>
+    </main>
+  )
+}
 
 const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'cart', element: <Cart /> },
-      { path: 'login', element: <Login /> },
-      { path: 'register', element: <Register /> },
-      { path: 'product/:id', element: <Product /> },
+      { index: true, element: withSuspense(Home) },
+      { path: 'cart', element: withSuspense(Cart) },
+      { path: 'login', element: withSuspense(Login) },
+      { path: 'register', element: withSuspense(Register) },
+      { path: 'product/:id', element: withSuspense(Product) },
+      { path: 'checkout', element: withSuspense(Checkout) },
     ]
   }
 ])

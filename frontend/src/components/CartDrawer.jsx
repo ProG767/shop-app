@@ -1,11 +1,17 @@
+import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 
 export default function CartDrawer() {
   const { cart, removeFromCart, updateQuantity, total, isOpen, closeCart } = useCart()
+  const navigate = useNavigate()
+
+  const handleCheckout = () => {
+    closeCart()
+    navigate('/checkout')
+  }
 
   return (
     <>
-      {/* Overlay sombre derrière le drawer */}
       <div
         onClick={closeCart}
         className="fixed inset-0 bg-black transition-opacity z-40"
@@ -15,7 +21,6 @@ export default function CartDrawer() {
         }}
       />
 
-      {/* Le panneau qui glisse */}
       <aside
         className="fixed top-0 right-0 h-full bg-white z-50 flex flex-col transition-transform"
         style={{
@@ -90,6 +95,7 @@ export default function CartDrawer() {
               <span className="text-lg font-medium">${total.toFixed(2)}</span>
             </div>
             <button
+              onClick={handleCheckout}
               className="w-full py-3 text-white rounded-lg"
               style={{ background: 'var(--brand-dark)' }}
             >

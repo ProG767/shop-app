@@ -51,3 +51,13 @@ export const getMe = async () => {
   if (!res.ok) throw new Error('Not authenticated')
   return res.json()
 }
+
+export const createPaymentIntent = async (cart) => {
+  const res = await fetch(`${BASE_URL}/checkout/create-payment-intent`, {
+    method: 'POST',
+    headers: getHeaders(),
+    body: JSON.stringify({ cart }),
+  })
+  if (!res.ok) throw new Error('Failed to create payment intent')
+  return res.json()
+}
