@@ -33,16 +33,14 @@ export default function Product() {
   )
 
   return (
-    <main className="min-h-screen bg-brand-linen">
-      <div className="max-w-4xl mx-auto px-4 py-12">
+    <main className="min-h-screen bg-white">
+      <div className="max-w-5xl mx-auto px-4 py-12">
         <Link to="/" className="text-sm inline-block mb-8 text-brand-steel">
           ← Back to shop
         </Link>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div className="h-[400px] flex items-center justify-center text-8xl rounded-xl bg-brand-blush">
-            💎
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="h-[500px] bg-brand-pale rounded-lg" />
 
           <div>
             <span className="text-xs uppercase tracking-wide text-brand-gold">
