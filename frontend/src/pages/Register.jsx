@@ -29,21 +29,17 @@ export default function Register() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center" style={{ background: 'var(--brand-linen)' }}>
+    <main className="min-h-screen flex items-center justify-center bg-brand-linen">
       <form
         onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-xl w-full"
-        style={{ maxWidth: '380px', border: '0.5px solid #e0d5c8' }}
+        className="bg-white p-8 rounded-xl w-full max-w-[380px] border border-[#e0d5c8]"
       >
-        <h1
-          className="text-3xl text-center mb-8"
-          style={{ fontFamily: 'var(--font-display)', fontWeight: 300 }}
-        >
+        <h1 className="font-display font-light text-3xl text-center mb-8">
           Create Account
         </h1>
 
         {error && (
-          <p className="text-sm mb-4 text-center" style={{ color: 'var(--brand-danger)' }}>
+          <p className="text-sm mb-4 text-center text-brand-danger">
             {error}
           </p>
         )}
@@ -54,15 +50,14 @@ export default function Register() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 text-white rounded-lg mb-4 mt-2"
-          style={{ background: 'var(--brand-dark)' }}
+          className="w-full py-3 text-white rounded-lg mb-4 mt-2 bg-brand-dark"
         >
           {loading ? 'Creating account...' : 'Create Account'}
         </button>
 
-        <p className="text-sm text-center" style={{ color: 'var(--brand-steel)' }}>
+        <p className="text-sm text-center text-brand-steel">
           Already have an account?{' '}
-          <Link to="/login" style={{ color: 'var(--brand-gold)' }}>
+          <Link to="/login" className="text-brand-gold">
             Sign in
           </Link>
         </p>

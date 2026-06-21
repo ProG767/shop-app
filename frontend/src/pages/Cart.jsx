@@ -7,12 +7,8 @@ export default function Cart() {
   if (cart.length === 0) {
     return (
       <main className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p style={{ color: 'var(--brand-steel)' }}>Your cart is empty</p>
-        <Link
-          to="/"
-          className="text-sm underline"
-          style={{ color: 'var(--brand-gold)' }}
-        >
+        <p className="text-brand-steel">Your cart is empty</p>
+        <Link to="/" className="text-sm underline text-brand-gold">
           Continue shopping
         </Link>
       </main>
@@ -20,12 +16,9 @@ export default function Cart() {
   }
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--brand-linen)' }}>
+    <main className="min-h-screen bg-brand-linen">
       <div className="max-w-3xl mx-auto px-4 py-16">
-        <h1
-          className="text-4xl mb-10"
-          style={{ fontFamily: 'var(--font-display)', fontWeight: 300 }}
-        >
+        <h1 className="font-display font-light text-4xl mb-10">
           Your Cart
         </h1>
 
@@ -33,21 +26,17 @@ export default function Cart() {
           {cart.map(item => (
             <div
               key={item.id}
-              className="bg-white rounded-xl p-4 flex items-center gap-4"
-              style={{ border: '0.5px solid #e0d5c8' }}
+              className="bg-white rounded-xl p-4 flex items-center gap-4 border border-[#e0d5c8]"
             >
-              <div
-                className="flex items-center justify-center text-3xl rounded-lg"
-                style={{ width: '64px', height: '64px', background: 'var(--brand-blush)' }}
-              >
+              <div className="w-16 h-16 flex items-center justify-center text-3xl rounded-lg bg-brand-blush">
                 💎
               </div>
 
               <div className="flex-1">
-                <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 400 }} className="text-lg">
+                <h2 className="font-display font-normal text-lg">
                   {item.name}
                 </h2>
-                <p className="text-sm" style={{ color: 'var(--brand-steel)' }}>
+                <p className="text-sm text-brand-steel">
                   ${item.price}
                 </p>
               </div>
@@ -55,16 +44,14 @@ export default function Cart() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                  className="w-8 h-8 rounded-lg"
-                  style={{ border: '0.5px solid #d0c5b8' }}
+                  className="w-8 h-8 rounded-lg border border-[#d0c5b8]"
                 >
                   -
                 </button>
                 <span className="w-6 text-center">{item.quantity}</span>
                 <button
                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                  className="w-8 h-8 rounded-lg"
-                  style={{ border: '0.5px solid #d0c5b8' }}
+                  className="w-8 h-8 rounded-lg border border-[#d0c5b8]"
                 >
                   +
                 </button>
@@ -72,8 +59,7 @@ export default function Cart() {
 
               <button
                 onClick={() => removeFromCart(item.id)}
-                className="text-sm"
-                style={{ color: 'var(--brand-danger)' }}
+                className="text-sm text-brand-danger"
               >
                 Remove
               </button>
@@ -82,16 +68,13 @@ export default function Cart() {
         </div>
 
         <div className="mt-10 flex items-center justify-between">
-          <span className="text-xl" style={{ fontFamily: 'var(--font-display)' }}>
+          <span className="font-display text-xl">
             Total
           </span>
           <span className="text-2xl font-medium">${total.toFixed(2)}</span>
         </div>
 
-        <button
-          className="w-full mt-6 py-3 text-white rounded-lg"
-          style={{ background: 'var(--brand-dark)' }}
-        >
+        <button className="w-full mt-6 py-3 text-white rounded-lg bg-brand-dark">
           Checkout
         </button>
       </div>

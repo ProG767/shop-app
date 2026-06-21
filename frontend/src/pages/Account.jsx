@@ -23,88 +23,75 @@ export default function Account() {
 
   if (loading) return (
     <main className="min-h-screen flex items-center justify-center">
-      <p style={{ color: 'var(--brand-steel)' }}>Loading...</p>
+      <p className="text-brand-steel">Loading...</p>
     </main>
   )
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--brand-linen)' }}>
-      <div className="max-w-3xl mx-auto px-4 py-16">
-        <h1
-          className="text-4xl mb-2"
-          style={{ fontFamily: 'var(--font-display)', fontWeight: 300 }}
-        >
+    <main className="min-h-screen bg-white">
+      <div className="max-w-6xl mx-auto px-4 pt-12 pb-4">
+        <h1 className="font-display font-light text-3xl mb-1">
           My Account
         </h1>
-        <p className="mb-10" style={{ color: 'var(--brand-steel)' }}>
+        <p className="text-sm text-brand-steel">
           {user?.email}
         </p>
+      </div>
 
-        <h2
-          className="text-2xl mb-6"
-          style={{ fontFamily: 'var(--font-display)', fontWeight: 400 }}
-        >
+      <div className="max-w-6xl mx-auto px-4 pb-24">
+        <h2 className="font-display font-light text-xl mb-4 mt-8">
           Order History
         </h2>
 
         {error && (
-          <p style={{ color: 'var(--brand-danger)' }}>{error}</p>
+          <p className="text-brand-danger">{error}</p>
         )}
 
         {orders.length === 0 ? (
-          <p style={{ color: 'var(--brand-steel)' }}>No orders yet.</p>
+          <p className="text-brand-steel">No orders yet.</p>
         ) : (
-          <div className="flex flex-col gap-6">
-            {orders.map(order => (
-              <div
-                key={order.id}
-                className="bg-white rounded-xl p-5"
-                style={{ border: '0.5px solid #e0d5c8' }}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <p className="text-xs" style={{ color: 'var(--brand-steel)' }}>
-                      Order #{order.id}
-                    </p>
-                    <p className="text-xs" style={{ color: 'var(--brand-steel)' }}>
+          <div className="border border-[#e0d5c8] rounded-lg overflow-hidden">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-brand-pale border-b border-[#e0d5c8]">
+                  <th className="text-left font-medium text-brand-steel px-4 py-3">Order</th>
+                  <th className="text-left font-medium text-brand-steel px-4 py-3">Date</th>
+                  <th className="text-left font-medium text-brand-steel px-4 py-3">Items</th>
+                  <th className="text-right font-medium text-brand-steel px-4 py-3">Total</th>
+                  <th className="text-right font-medium text-brand-steel px-4 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {orders.map((order, idx) => (
+                  <tr
+                    key={order.id}
+                    className={idx !== orders.length - 1 ? 'border-b border-[#e0d5c8]' : ''}
+                  >
+                    <td className="px-4 py-4 font-medium">#{order.id}</td>
+                    <td className="px-4 py-4 text-brand-steel">
                       {new Date(order.created_at).toLocaleDateString('en-US', {
-                        year: 'numeric', month: 'long', day: 'numeric'
+                        year: 'numeric', month: 'short', day: 'numeric'
                       })}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-medium">${order.total}</p>
-                    <span
-                      className="text-xs px-2 py-1 rounded-full"
-                      style={{ background: '#e8f5e9', color: '#2e7d32' }}
-                    >
-                      {order.status}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  {order.items.map((item, i) => (
-                    <div key={i} className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className="flex items-center justify-center text-lg rounded-lg"
-                          style={{ width: '36px', height: '36px', background: 'var(--brand-blush)' }}
-                        >
-                          💎
-                        </div>
-                        <span className="text-sm" style={{ fontFamily: 'var(--font-display)' }}>
-                          {item.name}
-                        </span>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex flex-col gap-1">
+                        {order.items.map((item, i) => (
+                          <span key={i} className="text-brand-steel">
+                            {item.name} <span className="text-brand-dark">x{item.quantity}</span>
+                          </span>
+                        ))}
                       </div>
-                      <span className="text-sm" style={{ color: 'var(--brand-steel)' }}>
-                        x{item.quantity} · ${item.price}
+                    </td>
+                    <td className="px-4 py-4 text-right font-medium">${order.total}</td>
+                    <td className="px-4 py-4 text-right">
+                      <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-700">
+                        {order.status}
                       </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>

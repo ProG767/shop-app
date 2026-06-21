@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import App from './App'
 
 const Home            = lazy(() => import('./pages/Home'))
+const Shop             = lazy(() => import('./pages/Shop'))
 const Cart            = lazy(() => import('./pages/Cart'))
 const Login           = lazy(() => import('./pages/Login'))
 const Register        = lazy(() => import('./pages/Register'))
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: withSuspense(Home) },
+      { path: 'shop', element: withSuspense(Shop) },
       { path: 'cart', element: withSuspense(Cart) },
       { path: 'login', element: withSuspense(Login) },
       { path: 'register', element: withSuspense(Register) },
