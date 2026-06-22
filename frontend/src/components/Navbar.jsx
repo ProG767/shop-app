@@ -1,6 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
+import MegaMenu from './MegaMenu'
+import MobileMenu from './MobileMenu'
 
 export default function Navbar() {
   const { count, openCart } = useCart()
@@ -15,9 +17,14 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-30 bg-white border-b border-[#e0d5c8]">
       <div className="max-w-6xl mx-auto px-4 py-6 flex items-center justify-between">
-        <Link to="/" className="font-display font-light text-3xl">
-          Lumière
-        </Link>
+        <div className="flex items-center gap-6">
+          <MobileMenu />
+          <Link to="/" className="font-display font-light text-3xl">
+            Lumière
+          </Link>
+        </div>
+
+        <MegaMenu />
 
         <div className="flex items-center gap-6">
           {user ? (

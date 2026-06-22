@@ -11,7 +11,7 @@ export default function CheckoutSuccess() {
   }, [])
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-6 px-4 bg-brand-linen">
+    <main className="min-h-screen flex flex-col items-center justify-center gap-6 px-4 bg-white">
       <div className="text-6xl">✓</div>
 
       <h1 className="font-display font-light text-3xl text-center">

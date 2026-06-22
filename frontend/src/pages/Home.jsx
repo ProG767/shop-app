@@ -36,7 +36,7 @@ export default function Home() {
     <main className="min-h-screen bg-white">
 
       {/* Hero — bannière immersive en premier */}
-      <div className="relative w-full h-[70vh] overflow-hidden bg-brand-blush">
+      <div className="relative w-full h-[70vh] overflow-hidden bg-brand-pale">
         <div className="absolute inset-0 animate-slow-zoom bg-gradient-to-br from-brand-blush to-brand-linen" />
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center">
