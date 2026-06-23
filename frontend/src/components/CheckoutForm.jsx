@@ -26,7 +26,7 @@ export default function CheckoutForm() {
     const { error: stripeError } = await stripe.confirmPayment({
       elements,
       confirmParams: {
-        return_url: 'http://localhost:5173/checkout/success',
+        return_url: `${window.location.origin}/checkout/success`,
         receipt_email: email || undefined,
       },
     })
