@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PaymentElement, LinkAuthenticationElement, useStripe, useElements } from '@stripe/react-stripe-js'
+import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
@@ -11,7 +12,6 @@ export default function CheckoutForm() {
   const { user }       = useAuth()
   const navigate = useNavigate()
 
-  // Si connecté, on pré-remplit avec l'email du compte — sinon, champ vide pour invité
   const [email, setEmail]     = useState(user?.email || '')
   const [loading, setLoading] = useState(false)
   const [error, setError]     = useState(null)
@@ -52,9 +52,17 @@ export default function CheckoutForm() {
       </div>
 
       {error && (
-        <p className="text-sm mt-4 text-brand-danger">
-          {error}
-        </p>
+        <div className="mt-4">
+          <p className="text-sm text-brand-danger mb-1">
+            {error}
+          </p>
+          <p className="text-xs text-brand-steel">
+            Need help?{' '}
+            <Link to="/cart" className="text-brand-gold underline">
+              Return to cart
+            </Link>
+          </p>
+        </div>
       )}
 
       <button
